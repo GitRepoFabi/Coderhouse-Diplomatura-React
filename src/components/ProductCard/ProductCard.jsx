@@ -3,6 +3,9 @@ import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
 import CardActionArea from "@mui/material/CardActionArea";
+import CardActions from "@mui/material/CardActions";
+import Button from "@mui/material/Button";
+import { Link } from "react-router-dom";
 import styles from "./ProductCard.module.css";
 
 const ProductCard = ({ item }) => {
@@ -43,6 +46,18 @@ const ProductCard = ({ item }) => {
           </Typography>
         </CardContent>
       </CardActionArea>
+
+      <CardActions>
+        <Button
+          size="small"
+          variant="contained"
+          fullWidth
+          component={Link}
+          to={`/item/${item.id}`} // Ajusta esta ruta según tu App.jsx
+        >
+          Ver detalle
+        </Button>
+      </CardActions>
     </Card>
   );
 };
