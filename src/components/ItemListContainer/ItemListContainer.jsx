@@ -1,14 +1,22 @@
 import styles from "./ItemListContainer.module.css";
 import { useState, useEffect } from "react";
-import { getProducts } from "../../mock/asyncMock";
+import { getCategoryById, getProducts } from "../../mock/asyncMock";
 import ItemList from "../ItemList/ItemList";
 import Spinner from "../Spinner/Spinner";
+import { useParams } from "react-router-dom";
 
 const ItemListContainer = ({ greeting }) => {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { id } = useParams();
 
   useEffect(() => {
+    if (id) {
+      setLoading(false);
+      getCategoryById(id).then((data) => setItems(data));
+      return;
+    }
+
     getProducts()
       .then((data) => {
         setItems(data);
@@ -19,7 +27,7 @@ const ItemListContainer = ({ greeting }) => {
       .finally(() => {
         setLoading(false);
       });
-  }, []);
+  }, [id]);
 
   if (loading) {
     return (

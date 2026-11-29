@@ -19,7 +19,7 @@ const products = [
     id: 2,
     name: "Reloj Inteligente Sport",
     price: 129.5,
-    category: "Relojes",
+    category: "relojes",
     img: relojImg,
     stock: 20,
     description:
@@ -49,7 +49,7 @@ const products = [
     id: 5,
     name: "Termo de Acero Inoxidable",
     price: 24.95,
-    category: "Termos",
+    category: "termos",
     img: termoImg,
     stock: 5,
     description:
@@ -71,5 +71,21 @@ export function getProductById(productId) {
       const producto = products.find((p) => p.id === productId);
       producto ? res(producto) : rej(new Error("Producto no encontrado"));
     }, 5000);
+  });
+}
+
+export function getCategoryById(categoryId) {
+  return new Promise((res, rej) => {
+    const category = products.filter((cate) => cate.category === categoryId);
+    category ? res(category) : rej(new Error("Categoría no encontrada"));
+  });
+}
+
+export function getCategories() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const uniqueCategories = [...new Set(products.map((p) => p.category))];
+      resolve(uniqueCategories);
+    }, 500);
   });
 }

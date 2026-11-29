@@ -2,9 +2,9 @@ import { useState } from "react";
 import styles from "./ItemCount.module.css";
 
 function ItemCount({ item }) {
-  const [count, setCount] = useState(1);
-
   const stock = Number(item) || 0;
+
+  const [count, setCount] = useState(stock > 0 ? 1 : 0);
 
   const handleIncrease = () => {
     if (count < stock) {
@@ -13,7 +13,7 @@ function ItemCount({ item }) {
   };
 
   const handleDecrease = () => {
-    if (count > 0) {
+    if (count > 1) {
       setCount((prev) => prev - 1);
     }
   };
@@ -23,7 +23,7 @@ function ItemCount({ item }) {
       <button
         className={`${styles.button} ${styles.decrease}`}
         onClick={handleDecrease}
-        disabled={count <= 0}
+        disabled={count <= 1}
       >
         -
       </button>

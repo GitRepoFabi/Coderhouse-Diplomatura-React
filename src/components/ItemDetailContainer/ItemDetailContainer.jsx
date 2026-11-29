@@ -7,13 +7,13 @@ import Spinner from "../Spinner/Spinner";
 function ItemDetailContainer() {
   const [producto, setProducto] = useState(null);
 
-  const { productId } = useParams();
+  const { id } = useParams();
 
   useEffect(() => {
-    getProductById(Number(productId))
+    getProductById(Number(id))
       .then((p) => setProducto(p))
       .catch((e) => console.error(e));
-  }, [productId]);
+  }, [id]);
 
   if (!producto)
     return (
