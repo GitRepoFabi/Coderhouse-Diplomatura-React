@@ -29,7 +29,7 @@ const ItemDetail = ({ producto }) => {
           </p>
 
           <div className={styles.itemDetailCount}>
-            <ItemCount item={producto.stock} />
+            <ItemCount item={producto} />
           </div>
         </div>
       </div>

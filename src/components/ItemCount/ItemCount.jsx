@@ -1,10 +1,13 @@
-import { useState } from "react";
-import styles from "./ItemCount.module.css";
+import { useState, useContext } from "react"
+import styles from "./ItemCount.module.css"
+import { Button } from "@mui/material"
+import { CartContext } from '../../context/CartContext'
 
 function ItemCount({ item }) {
-  const stock = Number(item) || 0;
+  const stock = Number(item.stock) || 0;
 
   const [count, setCount] = useState(stock > 0 ? 1 : 0);
+  const { addToCart } = useContext(CartContext)
 
   const handleIncrease = () => {
     if (count < stock) {
@@ -17,6 +20,8 @@ function ItemCount({ item }) {
       setCount((prev) => prev - 1);
     }
   };
+
+  const handleAddToCart = () => addToCart({ ...item, count })
 
   return (
     <div className={styles.container}>
@@ -35,7 +40,19 @@ function ItemCount({ item }) {
       >
         +
       </button>
+
+      <Button
+        size="small"
+        variant="contained"
+        onClick={handleAddToCart}
+        fullWidth
+      >
+        Agregar al Carrito
+      </Button>
+
     </div>
+
+
   );
 }
 
