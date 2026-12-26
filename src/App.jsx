@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import NavBar from "./components/Navbar/NavBar";
 import ItemListContainer from "./components/ItemListContainer/ItemListContainer";
 import ItemDetailContainer from "./components/ItemDetailContainer/ItemDetailContainer";
-import CartComponent from "./components/CartComponent/CartComponent";
+import CartContainer from "./components/CartContainter/CartContainer";
 import NotFound from "./components/NotFound/NotFound";
 
 function App() {
@@ -16,7 +16,7 @@ function App() {
         />
         <Route path="/category/:id" element={<ItemListContainer />} />
         <Route path="/item/:id" element={<ItemDetailContainer />} />
-        <Route path="/cart" element={<CartComponent />} />
+        <Route path="/cart" element={<CartContainer />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

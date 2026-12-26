@@ -123,7 +123,7 @@ Como se visualiza más arriba con las pruebas unitarias, se cumple con la consig
 
 ```src/CartProvider.jsx```: Proveedor donde se alojan las funciones que luego se van a realizar sobre el carrito.
 
-```src/components/CartComponent/CartComponent.jsx```: Renderiza la vista con los productos del carrito, si no contiene nada se visualiza el siguiente mensaje: "No tienes productos en el carrito".
+```src/components/CartContainer/CartContainer.jsx```: Renderiza la vista con los productos del carrito, si no contiene nada se visualiza el siguiente mensaje: "No tienes productos en el carrito".
 
 ## Pruebas unitarias de rutas definidas:
 
@@ -156,8 +156,10 @@ Como se visualiza más arriba con las pruebas unitarias, se cumple con la consig
 │   │       ├── teclado.jpg
 │   │       └── termo.jpg
 │   ├── components/
-│   │   ├── CartComponent/
-│   │   │   └── CartComponent.jsx
+│   │   ├── CartContainer/
+│   │   │   └── CartContainer.jsx
+│   │   ├── CartItems/
+│   │   │   └── CartItems.jsx
 │   │   ├── CartWidget/
 │   │   │   └── CartWidget.jsx
 │   │   ├── ItemCount/

@@ -1,7 +1,7 @@
 import { FaShoppingCart } from "react-icons/fa";
 import { useNavigate } from "react-router"
 
-import {useCart} from '../../hooks/useCart'
+import { useCart } from '../../hooks/useCart'
 
 
 const CartWidget = () => {
