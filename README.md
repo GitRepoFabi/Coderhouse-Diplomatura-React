@@ -111,6 +111,37 @@ Como se visualiza más arriba con las pruebas unitarias, se cumple con la consig
 - [x] Sincronía de Datos: El catálogo de productos debe reaccionar al cambio de categoría en la URL (al cambiar el parámetro en /category/:id, el listado debe filtrarse automáticamente).
 - [x] Manejo de Errores: Una ruta 404 (NotFound) para cualquier URL inexistente.
 
+## Componentes agregados en Pre-entrega 6:
+
+- **Context:** Contexto que almacen las propiedades del carrito y se puede utilizar desde cualquier parte de la app.
+
+- **CartComponent:** Componente para renderizar los productos del carrito
+  
+## Lógica agregada en Pre-entrega 6:
+
+```src/CartContext.js```: Se crea para crear el contexto.
+
+```src/CartProvider.jsx```: Proveedor donde se alojan las funciones que luego se van a realizar sobre el carrito.
+
+```src/components/CartComponent/CartComponent.jsx```: Renderiza la vista con los productos del carrito, si no contiene nada se visualiza el siguiente mensaje: "No tienes productos en el carrito".
+
+## Pruebas unitarias de rutas definidas:
+
+## Ruta carrito vacío:
+
+![alt text](image.png)
+
+## Ruta carrito cargado con un producto:
+
+![alt text](image-1.png)
+
+Como se visualiza más arriba con las pruebas unitarias, se cumple con la consigna que planteaba los siguientes puntos:
+
+- [x] Uso estricto de Context: El estado del carrito debe residir en un Provider y ser consumido mediante useContext (o un custom hook como useCart).
+- [x] Inmutabilidad: Las actualizaciones del estado (agregar/quitar) deben seguir el patrón de React: crear copias del array/objetos, nunca modificar el estado original.
+- [x] Persistencia entre rutas: Al navegar del detalle al carrito, los datos no deben borrarse.
+- [x] Validación de Cantidad: El componente ItemCount debe respetar un stock (aunque sea un valor fijo por ahora) y pasar esa cantidad seleccionada al contexto.
+
 ## Mapa del sitio:
 
 ```
@@ -125,6 +156,8 @@ Como se visualiza más arriba con las pruebas unitarias, se cumple con la consig
 │   │       ├── teclado.jpg
 │   │       └── termo.jpg
 │   ├── components/
+│   │   ├── CartComponent/
+│   │   │   └── CartComponent.jsx
 │   │   ├── CartWidget/
 │   │   │   └── CartWidget.jsx
 │   │   ├── ItemCount/
@@ -144,11 +177,16 @@ Como se visualiza más arriba con las pruebas unitarias, se cumple con la consig
 │   │   ├── Navbar/
 │   │   │   ├── NavBar.jsx
 │   │   │   └── NavBar.module.css
+│   │   ├── NotFound/
+│   │   │   └── NotFound.jsx
 │   │   ├── ProductCard/
 │   │   │   ├── ProductCard.jsx
 │   │   │   └── ProductCard.module.css
 │   │   └── Spinner/
 │   │       └── Spinner.jsx
+│   ├── context/
+│   │   ├── CartContext.js
+│   │   └── CartProvider.jsx
 │   ├── mock/
 │   │   └── asyncMock.js
 │   ├── App.css
@@ -163,3 +201,4 @@ Como se visualiza más arriba con las pruebas unitarias, se cumple con la consig
 ├── README.md
 └── vite.config.js
 ```
+
