@@ -10,7 +10,6 @@ import styles from "./ProductCard.module.css";
 
 const ProductCard = ({ item }) => {
   return (
-    // <Card sx={{ maxWidth: 345 }}>
     <Card className={styles.cardContainer}>
       <CardActionArea
         sx={{
@@ -53,7 +52,7 @@ const ProductCard = ({ item }) => {
           variant="contained"
           fullWidth
           component={Link}
-          to={`/item/${item.id}`} // Ajusta esta ruta según tu App.jsx
+          to={`/item/${item.id}`}
         >
           Ver detalle
         </Button>

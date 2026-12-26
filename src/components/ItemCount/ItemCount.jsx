@@ -1,13 +1,13 @@
-import { useState, useContext } from "react"
+import { useState } from "react"
 import styles from "./ItemCount.module.css"
 import { Button } from "@mui/material"
-import { CartContext } from '../../context/CartContext'
+import { useCart } from '../../hooks/useCart'
 
 function ItemCount({ item }) {
   const stock = Number(item.stock) || 0;
 
   const [count, setCount] = useState(stock > 0 ? 1 : 0);
-  const { addToCart } = useContext(CartContext)
+  const { addToCart } = useCart()
 
   const handleIncrease = () => {
     if (count < stock) {

@@ -1,11 +1,9 @@
-import { Button } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
-import { useContext } from 'react'
-import { CartContext } from '../../context/CartContext'
+import { useCart } from '../../hooks/useCart'
 
 function CartComponent() {
     const navigate = useNavigate()
-    const { cart } = useContext(CartContext)
+    const { cart } = useCart()
 
     if (cart.length === 0) {
         return (

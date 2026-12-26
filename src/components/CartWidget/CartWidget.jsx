@@ -1,12 +1,12 @@
 import { FaShoppingCart } from "react-icons/fa";
-import { useContext } from 'react';
-import { CartContext } from '../../context/CartContext'
 import { useNavigate } from "react-router"
+
+import {useCart} from '../../hooks/useCart'
 
 
 const CartWidget = () => {
   const navigate = useNavigate()
-  const { getCartCount } = useContext(CartContext)
+  const { getCartCount } = useCart()
   const cartCount = getCartCount()
   return (
     <div>

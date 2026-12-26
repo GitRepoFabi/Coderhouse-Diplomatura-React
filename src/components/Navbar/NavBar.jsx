@@ -37,24 +37,6 @@ const NavBar = () => {
       <CartWidget />
     </nav>
   );
-  // return (
-  //   <div className={styles.navbar}>
-  //     <Link to="/">
-  //       <img src={logo} alt="logo ecommerce" />
-  //     </Link>
-
-  //     <ul>
-  //       {categories.map((category) => (
-  //         <li key={category}>
-  //           <NavLink to={`/category/${category}`}>
-  //             {category.charAt(0).toUpperCase() + category.slice(1)}
-  //           </NavLink>
-  //         </li>
-  //       ))}
-  //     </ul>
-  //     <CartWidget />
-  //   </div>
-  // );
 };
 
 export default NavBar;
