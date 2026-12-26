@@ -133,7 +133,7 @@ Como se visualiza más arriba con las pruebas unitarias, se cumple con la consig
 
 ## Ruta carrito cargado con un producto:
 
-<img width="1412" height="352" alt="image" src="https://github.com/user-attachments/assets/58cfc264-852f-4db9-a39a-97cd2fdd005c" />
+<img width="626" height="182" alt="image" src="https://github.com/user-attachments/assets/fab1384c-9624-4a3f-bf81-e67393878604" />
 
 Como se visualiza más arriba con las pruebas unitarias, se cumple con la consigna que planteaba los siguientes puntos:
 
