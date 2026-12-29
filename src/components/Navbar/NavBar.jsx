@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { getCategories } from "../../mock/asyncMock";
+import { getCategories } from "../../firebase/db";
 import CartWidget from "../CartWidget/CartWidget";
 import styles from "./Navbar.module.css";
 import logo from "../../../src/assets/images/logo.jpg";

@@ -1,6 +1,6 @@
 import styles from "./ItemListContainer.module.css";
 import { useState, useEffect } from "react";
-import { getCategoryById, getProducts } from "../../mock/asyncMock";
+import { getProducts, getFilterProducts } from "../../firebase/db";
 import ItemList from "../ItemList/ItemList";
 import Spinner from "../Spinner/Spinner";
 import { useParams } from "react-router-dom";
@@ -11,12 +11,12 @@ const ItemListContainer = ({ greeting }) => {
   const { id } = useParams();
 
   useEffect(() => {
+
     if (id) {
       setLoading(false);
-      getCategoryById(id).then((data) => setItems(data));
+      getFilterProducts(id).then((data) => setItems(data));
       return;
     }
-
     getProducts()
       .then((data) => {
         setItems(data);
